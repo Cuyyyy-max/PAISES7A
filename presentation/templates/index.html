@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administracion de paises y provincias">
+  <title>Sistema de Gestión de Países</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('presentacion.static', filename='css/styles.css') }}" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="/">Paises 7A</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#paises">Paises</a></li>
+          <li class="nav-item"><a class="nav-link" href="#provincias">Provincias</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <header class="mb-4">
+      <p class="text-primary text-uppercase fw-semibold small mb-1">Administracion territorial</p>
+      <h1 class="display-6 fw-bold">Sistema de Gestión de Países</h1>
+      <p class="text-secondary mb-0">Administra paises y sus provincias desde una sola pantalla.</p>
+    </header>
+
+    <div id="mensajes" class="mb-3" aria-live="polite"></div>
+
+    <section id="paises" class="card panel-card mb-4">
+      <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-4 px-4">
+        <div>
+          <h2 class="h4 mb-1">Paises</h2>
+          <p class="text-secondary small mb-0">Selecciona un pais para ver su detalle.</p>
+        </div>
+        <button class="btn btn-primary" id="boton-nuevo-pais" type="button">
+          <span aria-hidden="true">＋</span> Agregar pais
+        </button>
+      </div>
+      <div class="card-body px-4 pb-4">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th scope="col">ID</th><th scope="col">Pais</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="tabla-paises">
+              <tr><td colspan="3" class="text-center text-secondary py-4">Cargando paises...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="provincias" class="card panel-card">
+      <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-4 px-4">
+        <div>
+          <h2 class="h4 mb-1">Provincias</h2>
+          <p class="text-secondary small mb-0" id="pais-seleccionado">Selecciona un pais en la tabla superior.</p>
+        </div>
+        <button class="btn btn-outline-primary" id="boton-nueva-provincia" type="button" disabled>
+          <span aria-hidden="true">＋</span> Agregar provincia
+        </button>
+      </div>
+      <div class="card-body px-4 pb-4">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th scope="col">ID</th><th scope="col">Provincia</th><th scope="col">Pais</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="tabla-provincias">
+              <tr><td colspan="4" class="text-center text-secondary py-4">Selecciona un pais para cargar sus provincias.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="modal-pais" tabindex="-1" aria-labelledby="titulo-modal-pais" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="formulario-pais">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-modal-pais">Agregar pais</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <label for="descripcion-pais" class="form-label">Descripcion</label>
+          <input class="form-control" id="descripcion-pais" name="descripcion" maxlength="50" required>
+          <div class="invalid-feedback">Ingresa una descripcion de hasta 50 caracteres.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar pais</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-provincia" tabindex="-1" aria-labelledby="titulo-modal-provincia" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="formulario-provincia">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-modal-provincia">Agregar provincia</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <label for="descripcion-provincia" class="form-label">Descripcion</label>
+          <input class="form-control mb-3" id="descripcion-provincia" name="descripcion" maxlength="50" required>
+          <label for="pais-provincia" class="form-label">Pais asociado</label>
+          <select class="form-select" id="pais-provincia" name="pais_id" required></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar provincia</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('presentacion.static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

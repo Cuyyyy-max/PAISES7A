@@ -1,0 +1,59 @@
+:root {
+  --color-fondo: #f3f6fb;
+  --color-texto: #1c2b3a;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.navbar.bg-primary {
+  background: linear-gradient(110deg, #123f72, #1765a6) !important;
+}
+
+.panel-card {
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 0.4rem 1.5rem rgb(20 53 88 / 8%);
+}
+
+.panel-card .card-header {
+  border-radius: 1rem 1rem 0 0;
+}
+
+.table thead th {
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fila-seleccionada {
+  --bs-table-bg: #eaf3ff;
+}
+
+@media (max-width: 576px) {
+  main.container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .panel-card .card-header,
+  .panel-card .card-body {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .acciones .btn {
+    font-size: 0.8rem;
+  }
+}
